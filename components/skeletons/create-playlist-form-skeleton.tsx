@@ -24,5 +24,5 @@ export default function CreatePlaylistFormSkeleton() {
         </div>
       </div>
     </div>
-  )
+  );
 }

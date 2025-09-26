@@ -1,6 +1,6 @@
-export interface Link{
-        website?: string;
-        twitter?: string;
-        instagram?: string;
-        github?: string;
+export interface Link {
+  website?: string;
+  twitter?: string;
+  instagram?: string;
+  github?: string;
 }

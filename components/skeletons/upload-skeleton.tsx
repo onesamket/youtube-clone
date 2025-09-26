@@ -8,5 +8,5 @@ export default function UploadSkeleton() {
         <div className="h-10 bg-neutral-800 rounded-full w-32"></div>
       </div>
     </div>
-  )
+  );
 }

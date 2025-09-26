@@ -1,43 +1,43 @@
-import { Suspense } from "react"
-import type { Metadata } from "next"
-import VideoPlayer from "@/components/video/video-player"
-import VideoInfo from "@/components/video/video-info"
-import VideoComments from "@/components/video/video-comments"
-import RecommendedVideos from "@/components/home/recommended-videos"
-import VideoInfoSkeleton from "@/components/skeletons/video-info-skeleton"
-import VideoCommentsSkeleton from "@/components/skeletons/video-comments-skeleton"
-import RecommendedVideosSkeleton from "@/components/skeletons/recommended-videos-skeleton"
-import { getVideoById } from "@/mocks"
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import VideoPlayer from '@/components/video/video-player';
+import VideoInfo from '@/components/video/video-info';
+import VideoComments from '@/components/video/video-comments';
+import RecommendedVideos from '@/components/home/recommended-videos';
+import VideoInfoSkeleton from '@/components/skeletons/video-info-skeleton';
+import VideoCommentsSkeleton from '@/components/skeletons/video-comments-skeleton';
+import RecommendedVideosSkeleton from '@/components/skeletons/recommended-videos-skeleton';
+import { getVideoById } from '@/mocks';
 
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: { v?: string }
+  searchParams: { v?: string };
 }): Promise<Metadata> {
-  const videoId = searchParams.v
-  const video = videoId ? getVideoById(videoId) : null
+  const videoId = searchParams.v;
+  const video = videoId ? getVideoById(videoId) : null;
 
   if (!video) {
     return {
-      title: "Video not found - YouTube Clone",
-      description: "The requested video could not be found.",
-    }
+      title: 'Video not found - YouTube Clone',
+      description: 'The requested video could not be found.',
+    };
   }
 
   return {
     title: `${video.title} - YouTube Clone`,
     description: video.description,
-  }
+  };
 }
 
 export default function WatchPage({
   searchParams,
 }: {
-  searchParams: { v?: string; playlist?: string; index?: string }
+  searchParams: { v?: string; playlist?: string; index?: string };
 }) {
-  const videoId = searchParams.v
-  const playlistId = searchParams.playlist
-  const indexParam = searchParams.index
+  const videoId = searchParams.v;
+  const playlistId = searchParams.playlist;
+  const indexParam = searchParams.index;
 
   if (!videoId) {
     return (
@@ -47,7 +47,7 @@ export default function WatchPage({
           <p className="text-muted-foreground">The requested video could not be found.</p>
         </div>
       </div>
-    )
+    );
   }
 
   return (
@@ -69,5 +69,5 @@ export default function WatchPage({
         </div>
       </div>
     </div>
-  )
+  );
 }

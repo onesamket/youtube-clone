@@ -15,5 +15,5 @@ export default function PlaylistsGridSkeleton() {
         ))}
       </div>
     </div>
-  )
+  );
 }

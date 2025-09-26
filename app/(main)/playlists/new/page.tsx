@@ -1,19 +1,15 @@
-import { Suspense } from "react"
-import type { Metadata } from "next"
-import CreatePlaylistForm from "@/components/playlist/create-playlist-form"
-import CreatePlaylistFormSkeleton from "@/components/skeletons/create-playlist-form-skeleton"
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import CreatePlaylistForm from '@/components/playlist/create-playlist-form';
+import CreatePlaylistFormSkeleton from '@/components/skeletons/create-playlist-form-skeleton';
 
 export const metadata: Metadata = {
-  title: "YouTube Clone - Create Playlist",
-  description: "Create a new playlist on YouTube clone",
-}
+  title: 'YouTube Clone - Create Playlist',
+  description: 'Create a new playlist on YouTube clone',
+};
 
-export default function CreatePlaylistPage({
-  searchParams,
-}: {
-  searchParams: { video?: string }
-}) {
-  const videoId = searchParams.video
+export default function CreatePlaylistPage({ searchParams }: { searchParams: { video?: string } }) {
+  const videoId = searchParams.video;
 
   return (
     <div className="container max-w-[800px] py-6">
@@ -22,5 +18,5 @@ export default function CreatePlaylistPage({
         <CreatePlaylistForm initialVideoId={videoId} />
       </Suspense>
     </div>
-  )
+  );
 }

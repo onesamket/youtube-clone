@@ -1,13 +1,13 @@
-"use client"
+'use client';
 
-import Link from "next/link"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
-import { getHomeVideos } from "@/mocks"
+import Link from 'next/link';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { getHomeVideos } from '@/mocks';
 
 export default function TrendingContent() {
-  const trendingVideos = getHomeVideos("All").sort((a, b) => b.views.localeCompare(a.views))
+  const trendingVideos = getHomeVideos('All').sort((a, b) => b.views.localeCompare(a.views));
 
   return (
     <div>
@@ -31,7 +31,7 @@ export default function TrendingContent() {
                   #{index + 1} on Trending
                 </div>
                 <Image
-                  src={video.thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                  src={video.thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                   alt={video.title}
                   fill
                   className="object-cover"
@@ -54,10 +54,12 @@ export default function TrendingContent() {
                   <span>
                     {video.uploadDate
                       ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                      : "Unknown date"}
+                      : 'Unknown date'}
                   </span>
                 </div>
-                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">{video.description}</p>
+                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                  {video.description}
+                </p>
               </div>
             </Link>
           ))}
@@ -65,7 +67,7 @@ export default function TrendingContent() {
 
         <TabsContent value="music" className="space-y-4">
           {trendingVideos
-            .filter((video) => video.tags?.includes("Music"))
+            .filter((video) => video.tags?.includes('Music'))
             .slice(0, 10)
             .map((video, index) => (
               <Link
@@ -78,7 +80,7 @@ export default function TrendingContent() {
                     #{index + 1} on Music
                   </div>
                   <Image
-                    src={video.thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                    src={video.thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                     alt={video.title}
                     fill
                     className="object-cover"
@@ -101,10 +103,12 @@ export default function TrendingContent() {
                     <span>
                       {video.uploadDate
                         ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                        : "Unknown date"}
+                        : 'Unknown date'}
                     </span>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-2 line-clamp-2">{video.description}</p>
+                  <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                    {video.description}
+                  </p>
                 </div>
               </Link>
             ))}
@@ -112,7 +116,9 @@ export default function TrendingContent() {
 
         <TabsContent value="gaming" className="space-y-4">
           <div className="text-center py-10">
-            <p className="text-muted-foreground">No trending gaming videos available at the moment.</p>
+            <p className="text-muted-foreground">
+              No trending gaming videos available at the moment.
+            </p>
           </div>
         </TabsContent>
 
@@ -123,5 +129,5 @@ export default function TrendingContent() {
         </TabsContent>
       </Tabs>
     </div>
-  )
+  );
 }

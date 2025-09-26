@@ -1,16 +1,16 @@
-"use client"
+'use client';
 
-import Link from "next/link"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { getRecommendedVideos } from "@/mocks"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import Link from 'next/link';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { getRecommendedVideos } from '@/mocks';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 export default function RecommendedVideos({ currentVideoId }: { currentVideoId: string }) {
-  const videos = getRecommendedVideos(currentVideoId)
+  const videos = getRecommendedVideos(currentVideoId);
 
   if (videos.length === 0) {
-    return <div>No recommendations available</div>
+    return <div>No recommendations available</div>;
   }
 
   return (
@@ -26,7 +26,7 @@ export default function RecommendedVideos({ currentVideoId }: { currentVideoId: 
                 className="relative aspect-video w-40 rounded-lg overflow-hidden flex-shrink-0"
               >
                 <Image
-                  src={video.thumbnailUrl || "/placeholder.svg?height=90&width=160"}
+                  src={video.thumbnailUrl || '/placeholder.svg?height=90&width=160'}
                   alt={video.title}
                   fill
                   className="object-cover"
@@ -51,7 +51,7 @@ export default function RecommendedVideos({ currentVideoId }: { currentVideoId: 
                   <span>
                     {video.uploadDate
                       ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                      : "Unknown date"}
+                      : 'Unknown date'}
                   </span>
                 </div>
               </div>
@@ -60,5 +60,5 @@ export default function RecommendedVideos({ currentVideoId }: { currentVideoId: 
         </div>
       </ScrollArea>
     </div>
-  )
+  );
 }

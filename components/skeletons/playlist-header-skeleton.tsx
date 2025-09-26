@@ -15,5 +15,5 @@ export default function PlaylistHeaderSkeleton() {
         </div>
       </div>
     </div>
-  )
+  );
 }

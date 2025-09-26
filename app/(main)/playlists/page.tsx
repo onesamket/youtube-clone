@@ -1,12 +1,12 @@
-import { Suspense } from "react"
-import type { Metadata } from "next"
-import PlaylistsGrid from "@/components/playlist/playlists-grid"
-import PlaylistsGridSkeleton from "@/components/skeletons/playlists-grid-skeleton"
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import PlaylistsGrid from '@/components/playlist/playlists-grid';
+import PlaylistsGridSkeleton from '@/components/skeletons/playlists-grid-skeleton';
 
 export const metadata: Metadata = {
-  title: "YouTube Clone - Your Playlists",
-  description: "Manage your YouTube playlists",
-}
+  title: 'YouTube Clone - Your Playlists',
+  description: 'Manage your YouTube playlists',
+};
 
 export default function PlaylistsPage() {
   return (
@@ -16,5 +16,5 @@ export default function PlaylistsPage() {
         <PlaylistsGrid />
       </Suspense>
     </div>
-  )
+  );
 }

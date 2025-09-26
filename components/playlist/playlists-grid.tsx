@@ -1,14 +1,14 @@
-"use client"
+'use client';
 
-import Link from "next/link"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { Plus, Lock, Globe } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { getUserPlaylists } from "@/mocks"
+import Link from 'next/link';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { Plus, Lock, Globe } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { getUserPlaylists } from '@/mocks';
 
 export default function PlaylistsGrid() {
-  const playlists = getUserPlaylists()
+  const playlists = getUserPlaylists();
 
   return (
     <div>
@@ -35,7 +35,7 @@ export default function PlaylistsGrid() {
               <div className="relative aspect-video rounded-lg overflow-hidden bg-secondary/30">
                 {playlist.videos.length > 0 ? (
                   <Image
-                    src={playlist.videos[0].thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                    src={playlist.videos[0].thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                     alt={playlist.name}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -65,5 +65,5 @@ export default function PlaylistsGrid() {
         </div>
       )}
     </div>
-  )
+  );
 }

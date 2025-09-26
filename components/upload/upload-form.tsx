@@ -1,123 +1,123 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState, useRef } from "react"
-import { useRouter } from "next/navigation"
-import Image from "next/image"
-import { Upload, X, FileVideo, ImageIcon, Globe, Lock, Users } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { useToast } from "@/components/ui/use-toast"
-import { Progress } from "@/components/ui/progress"
+import { useState, useRef } from 'react';
+import { useRouter } from 'next/navigation';
+import Image from 'next/image';
+import { Upload, X, FileVideo, ImageIcon, Globe, Lock, Users } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useToast } from '@/components/ui/use-toast';
+import { Progress } from '@/components/ui/progress';
 
 export default function UploadForm() {
-  const router = useRouter()
-  const { toast } = useToast()
-  const [isUploading, setIsUploading] = useState(false)
-  const [uploadProgress, setUploadProgress] = useState(0)
-  const [videoFile, setVideoFile] = useState<File | null>(null)
-  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null)
-  const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null)
-  const [title, setTitle] = useState("")
-  const [description, setDescription] = useState("")
-  const [privacy, setPrivacy] = useState("private")
-  const [tags, setTags] = useState("")
-  const [activeTab, setActiveTab] = useState("details")
-  const videoInputRef = useRef<HTMLInputElement>(null)
-  const thumbnailInputRef = useRef<HTMLInputElement>(null)
+  const router = useRouter();
+  const { toast } = useToast();
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [videoFile, setVideoFile] = useState<File | null>(null);
+  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
+  const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [privacy, setPrivacy] = useState('private');
+  const [tags, setTags] = useState('');
+  const [activeTab, setActiveTab] = useState('details');
+  const videoInputRef = useRef<HTMLInputElement>(null);
+  const thumbnailInputRef = useRef<HTMLInputElement>(null);
 
   const handleVideoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
+    const file = e.target.files?.[0];
     if (file) {
-      setVideoFile(file)
+      setVideoFile(file);
     }
-  }
+  };
 
   const handleThumbnailSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
+    const file = e.target.files?.[0];
     if (file) {
-      setThumbnailFile(file)
-      const reader = new FileReader()
+      setThumbnailFile(file);
+      const reader = new FileReader();
       reader.onload = () => {
-        setThumbnailPreview(reader.result as string)
-      }
-      reader.readAsDataURL(file)
+        setThumbnailPreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
     }
-  }
+  };
 
   const handleRemoveVideo = () => {
-    setVideoFile(null)
+    setVideoFile(null);
     if (videoInputRef.current) {
-      videoInputRef.current.value = ""
+      videoInputRef.current.value = '';
     }
-  }
+  };
 
   const handleRemoveThumbnail = () => {
-    setThumbnailFile(null)
-    setThumbnailPreview(null)
+    setThumbnailFile(null);
+    setThumbnailPreview(null);
     if (thumbnailInputRef.current) {
-      thumbnailInputRef.current.value = ""
+      thumbnailInputRef.current.value = '';
     }
-  }
+  };
 
   const simulateUpload = () => {
-    setIsUploading(true)
-    setUploadProgress(0)
+    setIsUploading(true);
+    setUploadProgress(0);
 
     const interval = setInterval(() => {
       setUploadProgress((prev) => {
         if (prev >= 100) {
-          clearInterval(interval)
-          return 100
+          clearInterval(interval);
+          return 100;
         }
-        return prev + 5
-      })
-    }, 300)
+        return prev + 5;
+      });
+    }, 300);
 
     setTimeout(() => {
-      clearInterval(interval)
-      setIsUploading(false)
-      setUploadProgress(100)
+      clearInterval(interval);
+      setIsUploading(false);
+      setUploadProgress(100);
 
       toast({
-        title: "Upload successful",
-        description: "Your video has been uploaded and is being processed.",
-      })
+        title: 'Upload successful',
+        description: 'Your video has been uploaded and is being processed.',
+      });
 
       setTimeout(() => {
-        router.push("/")
-      }, 2000)
-    }, 6000)
-  }
+        router.push('/');
+      }, 2000);
+    }, 6000);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (!videoFile) {
       toast({
-        title: "Error",
-        description: "Please select a video file to upload",
-        variant: "destructive",
-      })
-      return
+        title: 'Error',
+        description: 'Please select a video file to upload',
+        variant: 'destructive',
+      });
+      return;
     }
 
     if (!title.trim()) {
       toast({
-        title: "Error",
-        description: "Please enter a title for your video",
-        variant: "destructive",
-      })
-      return
+        title: 'Error',
+        description: 'Please enter a title for your video',
+        variant: 'destructive',
+      });
+      return;
     }
 
-    simulateUpload()
-  }
+    simulateUpload();
+  };
 
   return (
     <div className="bg-card border rounded-lg shadow-sm">
@@ -125,9 +125,17 @@ export default function UploadForm() {
         <div className="p-10 flex flex-col items-center justify-center border-2 border-dashed rounded-lg">
           <FileVideo className="h-16 w-16 text-muted-foreground mb-4" />
           <h2 className="text-xl font-semibold mb-2">Drag and drop video files to upload</h2>
-          <p className="text-muted-foreground mb-6">Your videos will be private until you publish them</p>
+          <p className="text-muted-foreground mb-6">
+            Your videos will be private until you publish them
+          </p>
 
-          <input ref={videoInputRef} type="file" accept="video/*" className="hidden" onChange={handleVideoSelect} />
+          <input
+            ref={videoInputRef}
+            type="file"
+            accept="video/*"
+            className="hidden"
+            onChange={handleVideoSelect}
+          />
 
           <Button onClick={() => videoInputRef.current?.click()}>
             <Upload className="h-4 w-4 mr-2" /> Select files
@@ -151,7 +159,9 @@ export default function UploadForm() {
                 </div>
                 <div>
                   <p className="font-medium">{videoFile.name}</p>
-                  <p className="text-sm text-muted-foreground">{(videoFile.size / (1024 * 1024)).toFixed(2)} MB</p>
+                  <p className="text-sm text-muted-foreground">
+                    {(videoFile.size / (1024 * 1024)).toFixed(2)} MB
+                  </p>
                 </div>
               </div>
               <Button variant="ghost" size="icon" onClick={handleRemoveVideo}>
@@ -197,7 +207,7 @@ export default function UploadForm() {
                   {thumbnailPreview ? (
                     <div className="relative w-full max-w-[320px] aspect-video">
                       <Image
-                        src={thumbnailPreview || "/placeholder.svg"}
+                        src={thumbnailPreview || '/placeholder.svg'}
                         alt="Thumbnail preview"
                         fill
                         className="object-cover rounded-lg"
@@ -243,11 +253,13 @@ export default function UploadForm() {
                     onChange={(e) => setTags(e.target.value)}
                     placeholder="Add tags separated by commas"
                   />
-                  <p className="text-sm text-muted-foreground">Tags can help viewers find your video</p>
+                  <p className="text-sm text-muted-foreground">
+                    Tags can help viewers find your video
+                  </p>
                 </div>
 
                 <div className="flex justify-end">
-                  <Button onClick={() => setActiveTab("visibility")}>Next</Button>
+                  <Button onClick={() => setActiveTab('visibility')}>Next</Button>
                 </div>
               </TabsContent>
 
@@ -261,7 +273,9 @@ export default function UploadForm() {
                         <Label htmlFor="private" className="font-medium flex items-center gap-2">
                           <Lock className="h-4 w-4" /> Private
                         </Label>
-                        <p className="text-sm text-muted-foreground">Only you can watch this video</p>
+                        <p className="text-sm text-muted-foreground">
+                          Only you can watch this video
+                        </p>
                       </div>
                     </div>
 
@@ -271,7 +285,9 @@ export default function UploadForm() {
                         <Label htmlFor="unlisted" className="font-medium flex items-center gap-2">
                           <Users className="h-4 w-4" /> Unlisted
                         </Label>
-                        <p className="text-sm text-muted-foreground">Anyone with the link can watch this video</p>
+                        <p className="text-sm text-muted-foreground">
+                          Anyone with the link can watch this video
+                        </p>
                       </div>
                     </div>
 
@@ -281,18 +297,20 @@ export default function UploadForm() {
                         <Label htmlFor="public" className="font-medium flex items-center gap-2">
                           <Globe className="h-4 w-4" /> Public
                         </Label>
-                        <p className="text-sm text-muted-foreground">Everyone can watch this video</p>
+                        <p className="text-sm text-muted-foreground">
+                          Everyone can watch this video
+                        </p>
                       </div>
                     </div>
                   </RadioGroup>
                 </div>
 
                 <div className="flex justify-between">
-                  <Button variant="outline" onClick={() => setActiveTab("details")}>
+                  <Button variant="outline" onClick={() => setActiveTab('details')}>
                     Back
                   </Button>
                   <Button type="submit" disabled={isUploading}>
-                    {isUploading ? "Uploading..." : "Upload"}
+                    {isUploading ? 'Uploading...' : 'Upload'}
                   </Button>
                 </div>
               </TabsContent>
@@ -301,5 +319,5 @@ export default function UploadForm() {
         </div>
       )}
     </div>
-  )
+  );
 }

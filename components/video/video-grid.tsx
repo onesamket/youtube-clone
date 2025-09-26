@@ -1,19 +1,19 @@
-"use client"
+'use client';
 
-import Link from "next/link"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { getHomeVideos } from "@/mocks"
+import Link from 'next/link';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { getHomeVideos } from '@/mocks';
 
 export default function VideoGrid({ category }: { category: string }) {
-  const videos = getHomeVideos(category)
+  const videos = getHomeVideos(category);
 
   if (videos.length === 0) {
     return (
       <div className="text-center py-10">
         <p className="text-muted-foreground">No videos found for this category.</p>
       </div>
-    )
+    );
   }
 
   return (
@@ -24,7 +24,7 @@ export default function VideoGrid({ category }: { category: string }) {
           <Link href={`/watch?v=${video.id}`} className="block">
             <div className="aspect-video relative rounded-xl overflow-hidden">
               <Image
-                src={video.thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                src={video.thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                 alt={video.title}
                 fill
                 className="object-cover transition-transform group-hover:scale-105"
@@ -37,9 +37,13 @@ export default function VideoGrid({ category }: { category: string }) {
 
           <div className="mt-2 flex gap-2">
             {/* Channel avatar - links to channel */}
-            <Link href={`/channel/${video.channel.id}`} className="flex-shrink-0" onClick={(e) => e.stopPropagation()}>
+            <Link
+              href={`/channel/${video.channel.id}`}
+              className="flex-shrink-0"
+              onClick={(e) => e.stopPropagation()}
+            >
               <Image
-                src={video.channel.avatar || "/placeholder.svg?height=36&width=36"}
+                src={video.channel.avatar || '/placeholder.svg?height=36&width=36'}
                 alt={video.channel.name}
                 width={36}
                 height={36}
@@ -68,7 +72,7 @@ export default function VideoGrid({ category }: { category: string }) {
                 <span>
                   {video.uploadDate
                     ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                    : "Unknown date"}
+                    : 'Unknown date'}
                 </span>
               </div>
             </div>
@@ -76,5 +80,5 @@ export default function VideoGrid({ category }: { category: string }) {
         </div>
       ))}
     </div>
-  )
+  );
 }

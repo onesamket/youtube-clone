@@ -1,12 +1,12 @@
-import { Suspense } from "react"
-import type { Metadata } from "next"
-import TrendingContent from "@/components/home/trending-content"
-import TrendingContentSkeleton from "@/components/skeletons/trending-content-skeleton"
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import TrendingContent from '@/components/home/trending-content';
+import TrendingContentSkeleton from '@/components/skeletons/trending-content-skeleton';
 
 export const metadata: Metadata = {
-  title: "YouTube Clone - Trending",
-  description: "Trending videos on YouTube clone",
-}
+  title: 'YouTube Clone - Trending',
+  description: 'Trending videos on YouTube clone',
+};
 
 export default function TrendingPage() {
   return (
@@ -16,5 +16,5 @@ export default function TrendingPage() {
         <TrendingContent />
       </Suspense>
     </div>
-  )
+  );
 }

@@ -1,73 +1,78 @@
-"use client"
+'use client';
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { ThumbsUp, ThumbsDown, Share, Download, MoreHorizontal, Bell, BellOff } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { getVideoById, getChannelById } from "@/mocks"
-import { cn } from "@/lib/utils"
-import SaveToPlaylistButton from "@/components/playlist/save-to-playlist-button"
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { ThumbsUp, ThumbsDown, Share, Download, MoreHorizontal, Bell, BellOff } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { getVideoById, getChannelById } from '@/mocks';
+import { cn } from '@/lib/utils';
+import SaveToPlaylistButton from '@/components/playlist/save-to-playlist-button';
 
 export default function VideoInfo({ videoId }: { videoId: string }) {
-  const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false)
-  const [isSubscribed, setIsSubscribed] = useState(false)
-  const [hasLiked, setHasLiked] = useState(false)
-  const [hasDisliked, setHasDisliked] = useState(false)
-  const [likesCount, setLikesCount] = useState(0)
+  const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [hasLiked, setHasLiked] = useState(false);
+  const [hasDisliked, setHasDisliked] = useState(false);
+  const [likesCount, setLikesCount] = useState(0);
 
-  const video = getVideoById(videoId)
-  const channel = video ? getChannelById(video.channel.id) : null
+  const video = getVideoById(videoId);
+  const channel = video ? getChannelById(video.channel.id) : null;
 
   if (!video || !channel) {
-    return <div>Video not found</div>
+    return <div>Video not found</div>;
   }
 
   // Initialize likes count from video data
   useEffect(() => {
-    setLikesCount(video.likes || 0)
-  }, [video.likes])
+    setLikesCount(video.likes || 0);
+  }, [video.likes]);
 
   const handleLike = () => {
     if (hasLiked) {
-      setHasLiked(false)
-      setLikesCount(likesCount - 1)
+      setHasLiked(false);
+      setLikesCount(likesCount - 1);
     } else {
-      setHasLiked(true)
-      setLikesCount(likesCount + 1)
+      setHasLiked(true);
+      setLikesCount(likesCount + 1);
       if (hasDisliked) {
-        setHasDisliked(false)
+        setHasDisliked(false);
       }
     }
-  }
+  };
 
   const handleDislike = () => {
     if (hasDisliked) {
-      setHasDisliked(false)
+      setHasDisliked(false);
     } else {
-      setHasDisliked(true)
+      setHasDisliked(true);
       if (hasLiked) {
-        setHasLiked(false)
-        setLikesCount(likesCount - 1)
+        setHasLiked(false);
+        setLikesCount(likesCount - 1);
       }
     }
-  }
+  };
 
   const toggleSubscription = () => {
-    setIsSubscribed(!isSubscribed)
-  }
+    setIsSubscribed(!isSubscribed);
+  };
 
   const formatLikesCount = (count: number) => {
     if (count >= 1000000) {
-      return `${(count / 1000000).toFixed(1)}M`
+      return `${(count / 1000000).toFixed(1)}M`;
     } else if (count >= 1000) {
-      return `${(count / 1000).toFixed(1)}K`
+      return `${(count / 1000).toFixed(1)}K`;
     }
-    return count.toString()
-  }
+    return count.toString();
+  };
 
   return (
     <div>
@@ -76,7 +81,7 @@ export default function VideoInfo({ videoId }: { videoId: string }) {
         <div className="flex items-center">
           <Link href={`/channel/${channel.id}`} className="flex items-center gap-2">
             <Image
-              src={channel.avatar || "/placeholder.svg?height=40&width=40"}
+              src={channel.avatar || '/placeholder.svg?height=40&width=40'}
               alt={channel.name}
               width={40}
               height={40}
@@ -88,12 +93,12 @@ export default function VideoInfo({ videoId }: { videoId: string }) {
             </div>
           </Link>
           <Button
-            variant={isSubscribed ? "default" : "outline"}
+            variant={isSubscribed ? 'default' : 'outline'}
             size="sm"
             className="ml-4"
             onClick={toggleSubscription}
           >
-            {isSubscribed ? "Subscribed" : "Subscribe"}
+            {isSubscribed ? 'Subscribed' : 'Subscribe'}
           </Button>
           {isSubscribed && (
             <DropdownMenu>
@@ -119,7 +124,7 @@ export default function VideoInfo({ videoId }: { videoId: string }) {
             <Button
               variant="ghost"
               size="sm"
-              className={cn("rounded-l-full rounded-r-none gap-1 pr-3", hasLiked && "text-primary")}
+              className={cn('rounded-l-full rounded-r-none gap-1 pr-3', hasLiked && 'text-primary')}
               onClick={handleLike}
             >
               <ThumbsUp className="h-4 w-4" />
@@ -129,7 +134,7 @@ export default function VideoInfo({ videoId }: { videoId: string }) {
             <Button
               variant="ghost"
               size="sm"
-              className={cn("rounded-r-full rounded-l-none pl-3", hasDisliked && "text-primary")}
+              className={cn('rounded-r-full rounded-l-none pl-3', hasDisliked && 'text-primary')}
               onClick={handleDislike}
             >
               <ThumbsDown className="h-4 w-4" />
@@ -157,14 +162,20 @@ export default function VideoInfo({ videoId }: { videoId: string }) {
           <span>{video.views} views</span>
           <span className="mx-1">•</span>
           <span>
-            {video.uploadDate ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true }) : "Unknown date"}
+            {video.uploadDate
+              ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
+              : 'Unknown date'}
           </span>
           {video.tags && video.tags.length > 0 && (
             <>
               <span className="mx-1">•</span>
               <div className="flex flex-wrap gap-1">
                 {video.tags.map((tag) => (
-                  <Link key={tag} href={`/search?q=${tag}`} className="text-blue-500 hover:text-blue-600">
+                  <Link
+                    key={tag}
+                    href={`/search?q=${tag}`}
+                    className="text-blue-500 hover:text-blue-600"
+                  >
                     #{tag}
                   </Link>
                 ))}
@@ -173,7 +184,12 @@ export default function VideoInfo({ videoId }: { videoId: string }) {
           )}
         </div>
 
-        <div className={cn("mt-2 text-sm whitespace-pre-line", !isDescriptionExpanded && "line-clamp-2")}>
+        <div
+          className={cn(
+            'mt-2 text-sm whitespace-pre-line',
+            !isDescriptionExpanded && 'line-clamp-2',
+          )}
+        >
           {video.description}
         </div>
 
@@ -183,9 +199,9 @@ export default function VideoInfo({ videoId }: { videoId: string }) {
           className="mt-1 h-auto p-0 text-sm font-medium"
           onClick={() => setIsDescriptionExpanded(!isDescriptionExpanded)}
         >
-          {isDescriptionExpanded ? "Show less" : "Show more"}
+          {isDescriptionExpanded ? 'Show less' : 'Show more'}
         </Button>
       </div>
     </div>
-  )
+  );
 }

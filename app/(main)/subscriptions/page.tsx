@@ -1,12 +1,12 @@
-import { Suspense } from "react"
-import type { Metadata } from "next"
-import SubscriptionsGrid from "@/components/subscriptions/subscriptions-grid"
-import SubscriptionsGridSkeleton from "@/components/skeletons/subscriptions-grid-skeleton"
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import SubscriptionsGrid from '@/components/subscriptions/subscriptions-grid';
+import SubscriptionsGridSkeleton from '@/components/skeletons/subscriptions-grid-skeleton';
 
 export const metadata: Metadata = {
-  title: "YouTube Clone - Subscriptions",
-  description: "Your YouTube subscriptions",
-}
+  title: 'YouTube Clone - Subscriptions',
+  description: 'Your YouTube subscriptions',
+};
 
 export default function SubscriptionsPage() {
   return (
@@ -16,5 +16,5 @@ export default function SubscriptionsPage() {
         <SubscriptionsGrid />
       </Suspense>
     </div>
-  )
+  );
 }

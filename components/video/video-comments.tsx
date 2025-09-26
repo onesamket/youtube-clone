@@ -1,25 +1,30 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import { formatDistanceToNow } from "date-fns"
-import { ThumbsUp, ThumbsDown, MoreVertical } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
-import { getCommentsByVideoId } from "@/mocks"
-import { Comment } from "@/types/comment"
+import { useState } from 'react';
+import { formatDistanceToNow } from 'date-fns';
+import { ThumbsUp, ThumbsDown, MoreVertical } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { getCommentsByVideoId } from '@/mocks';
+import { Comment } from '@/types/comment';
 
 export default function VideoComments({ videoId }: { videoId: string }) {
-  const [commentText, setCommentText] = useState("")
-  const [isCommentFocused, setIsCommentFocused] = useState(false)
-  const comments = getCommentsByVideoId(videoId)
+  const [commentText, setCommentText] = useState('');
+  const [isCommentFocused, setIsCommentFocused] = useState(false);
+  const comments = getCommentsByVideoId(videoId);
 
   const handleCommentSubmit = () => {
-    console.log("Submitting comment:", commentText)
-    setCommentText("")
-    setIsCommentFocused(false)
-  }
+    console.log('Submitting comment:', commentText);
+    setCommentText('');
+    setIsCommentFocused(false);
+  };
 
   return (
     <div className="mt-6">
@@ -55,7 +60,10 @@ export default function VideoComments({ videoId }: { videoId: string }) {
         {comments.map((comment) => (
           <div key={comment.id} className="flex gap-3">
             <Avatar>
-              <AvatarImage src={comment.user.avatar || "/placeholder.svg"} alt={comment.user.name} />
+              <AvatarImage
+                src={comment.user.avatar || '/placeholder.svg'}
+                alt={comment.user.name}
+              />
               <AvatarFallback>{comment.user.name[0]}</AvatarFallback>
             </Avatar>
             <div className="flex-1">
@@ -95,7 +103,10 @@ export default function VideoComments({ videoId }: { videoId: string }) {
                   {comment.replies.map((reply) => (
                     <div key={reply.id} className="flex gap-3">
                       <Avatar>
-                        <AvatarImage src={reply.user.avatar || "/placeholder.svg"} alt={reply.user.name} />
+                        <AvatarImage
+                          src={reply.user.avatar || '/placeholder.svg'}
+                          alt={reply.user.name}
+                        />
                         <AvatarFallback>{reply.user.name[0]}</AvatarFallback>
                       </Avatar>
                       <div>
@@ -128,5 +139,5 @@ export default function VideoComments({ videoId }: { videoId: string }) {
         ))}
       </div>
     </div>
-  )
+  );
 }

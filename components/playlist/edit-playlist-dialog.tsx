@@ -1,78 +1,88 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
-import { Globe, Lock } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
-import { useToast } from "@/components/ui/use-toast"
-import { getPlaylistById, updatePlaylist } from "@/mocks"
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { Globe, Lock } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from '@/components/ui/dialog';
+import { useToast } from '@/components/ui/use-toast';
+import { getPlaylistById, updatePlaylist } from '@/mocks';
 
 interface EditPlaylistDialogProps {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  playlistId: string
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  playlistId: string;
 }
 
-export default function EditPlaylistDialog({ open, onOpenChange, playlistId }: EditPlaylistDialogProps) {
-  const router = useRouter()
-  const { toast } = useToast()
-  const [name, setName] = useState("")
-  const [description, setDescription] = useState("")
-  const [isPublic, setIsPublic] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
+export default function EditPlaylistDialog({
+  open,
+  onOpenChange,
+  playlistId,
+}: EditPlaylistDialogProps) {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+  const [isPublic, setIsPublic] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const playlist = getPlaylistById(playlistId)
+  const playlist = getPlaylistById(playlistId);
 
   useEffect(() => {
     if (playlist) {
-      setName(playlist.name)
-      setDescription(playlist.description || "")
-      setIsPublic(playlist.isPublic)
+      setName(playlist.name);
+      setDescription(playlist.description || '');
+      setIsPublic(playlist.isPublic);
     }
-  }, [playlist, open])
+  }, [playlist, open]);
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
 
     try {
       if (!name.trim()) {
-        throw new Error("Please enter a playlist name")
+        throw new Error('Please enter a playlist name');
       }
 
       updatePlaylist(playlistId, {
         name,
         description,
         isPublic,
-      })
+      });
 
       toast({
-        title: "Playlist updated",
+        title: 'Playlist updated',
         description: `"${name}" has been updated successfully`,
-      })
+      });
 
-      onOpenChange(false)
-      router.refresh()
+      onOpenChange(false);
+      router.refresh();
     } catch (error) {
       toast({
-        title: "Error",
-        description: error instanceof Error ? error.message : "Failed to update playlist",
-        variant: "destructive",
-      })
+        title: 'Error',
+        description: error instanceof Error ? error.message : 'Failed to update playlist',
+        variant: 'destructive',
+      });
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
+  };
 
   if (!playlist) {
-    return null
+    return null;
   }
 
   return (
@@ -108,7 +118,10 @@ export default function EditPlaylistDialog({ open, onOpenChange, playlistId }: E
 
           <div className="grid gap-2">
             <Label>Privacy</Label>
-            <RadioGroup value={isPublic ? "public" : "private"} onValueChange={(v) => setIsPublic(v === "public")}>
+            <RadioGroup
+              value={isPublic ? 'public' : 'private'}
+              onValueChange={(v) => setIsPublic(v === 'public')}
+            >
               <div className="flex items-start space-x-3 space-y-0 rounded-md border p-3">
                 <RadioGroupItem value="private" id="edit-private" />
                 <div className="flex flex-col gap-1">
@@ -136,11 +149,11 @@ export default function EditPlaylistDialog({ open, onOpenChange, playlistId }: E
               Cancel
             </Button>
             <Button type="submit" disabled={isSubmitting || !name.trim()}>
-              {isSubmitting ? "Saving..." : "Save"}
+              {isSubmitting ? 'Saving...' : 'Save'}
             </Button>
           </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

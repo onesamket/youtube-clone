@@ -9,5 +9,5 @@ export default function Loading() {
       </div>
       <p className="text-muted-foreground mt-4">Loading, please wait...</p>
     </div>
-  )
+  );
 }

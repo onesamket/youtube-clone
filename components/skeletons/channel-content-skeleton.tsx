@@ -13,5 +13,5 @@ export default function ChannelContentSkeleton() {
         ))}
       </div>
     </div>
-  )
+  );
 }

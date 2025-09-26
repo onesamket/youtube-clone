@@ -1,12 +1,12 @@
-import { Suspense } from "react"
-import type { Metadata } from "next"
-import NotificationsList from "@/components/notifications/notifications-list"
-import NotificationsListSkeleton from "@/components/skeletons/notifications-list-skeleton"
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import NotificationsList from '@/components/notifications/notifications-list';
+import NotificationsListSkeleton from '@/components/skeletons/notifications-list-skeleton';
 
 export const metadata: Metadata = {
-  title: "YouTube Clone - Notifications",
-  description: "Your YouTube notifications",
-}
+  title: 'YouTube Clone - Notifications',
+  description: 'Your YouTube notifications',
+};
 
 export default function NotificationsPage() {
   return (
@@ -17,5 +17,5 @@ export default function NotificationsPage() {
         <NotificationsList />
       </Suspense>
     </div>
-  )
+  );
 }

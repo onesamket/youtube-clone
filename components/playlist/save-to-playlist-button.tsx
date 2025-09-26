@@ -1,62 +1,73 @@
-"use client"
+'use client';
 
-import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
-import { AirplayIcon as PlaylistAdd, Plus } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Label } from "@/components/ui/label"
-import { Separator } from "@/components/ui/separator"
-import { getUserPlaylists, isVideoInPlaylist, addVideoToPlaylist, removeVideoFromPlaylist } from "@/mocks"
-import { useToast } from "@/components/ui/use-toast"
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { AirplayIcon as PlaylistAdd, Plus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
+import {
+  getUserPlaylists,
+  isVideoInPlaylist,
+  addVideoToPlaylist,
+  removeVideoFromPlaylist,
+} from '@/mocks';
+import { useToast } from '@/components/ui/use-toast';
 
 export default function SaveToPlaylistButton({ videoId }: { videoId: string }) {
-  const router = useRouter()
-  const { toast } = useToast()
-  const [open, setOpen] = useState(false)
-  const [playlists, setPlaylists] = useState(getUserPlaylists())
-  const [checkedPlaylists, setCheckedPlaylists] = useState<Record<string, boolean>>({})
+  const router = useRouter();
+  const { toast } = useToast();
+  const [open, setOpen] = useState(false);
+  const [playlists, setPlaylists] = useState(getUserPlaylists());
+  const [checkedPlaylists, setCheckedPlaylists] = useState<Record<string, boolean>>({});
 
   // Initialize checked state based on which playlists already contain the video
   useEffect(() => {
-    const initialCheckedState: Record<string, boolean> = {}
+    const initialCheckedState: Record<string, boolean> = {};
     playlists.forEach((playlist) => {
-      initialCheckedState[playlist.id] = isVideoInPlaylist(playlist.id, videoId)
-    })
-    setCheckedPlaylists(initialCheckedState)
-  }, [playlists, videoId])
+      initialCheckedState[playlist.id] = isVideoInPlaylist(playlist.id, videoId);
+    });
+    setCheckedPlaylists(initialCheckedState);
+  }, [playlists, videoId]);
 
   const handleCheckboxChange = (playlistId: string, checked: boolean) => {
     try {
       if (checked) {
-        addVideoToPlaylist(playlistId, videoId)
+        addVideoToPlaylist(playlistId, videoId);
       } else {
-        removeVideoFromPlaylist(playlistId, videoId)
+        removeVideoFromPlaylist(playlistId, videoId);
       }
 
       setCheckedPlaylists({
         ...checkedPlaylists,
         [playlistId]: checked,
-      })
+      });
 
       toast({
-        title: checked ? "Added to playlist" : "Removed from playlist",
-        description: `Video has been ${checked ? "added to" : "removed from"} the playlist`,
-      })
+        title: checked ? 'Added to playlist' : 'Removed from playlist',
+        description: `Video has been ${checked ? 'added to' : 'removed from'} the playlist`,
+      });
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to update playlist",
-        variant: "destructive",
-      })
+        title: 'Error',
+        description: 'Failed to update playlist',
+        variant: 'destructive',
+      });
     }
-  }
+  };
 
   const handleCreatePlaylist = () => {
-    setOpen(false)
-    router.push(`/playlists/new?video=${videoId}`)
-  }
+    setOpen(false);
+    router.push(`/playlists/new?video=${videoId}`);
+  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -77,12 +88,16 @@ export default function SaveToPlaylistButton({ videoId }: { videoId: string }) {
                   <Checkbox
                     id={playlist.id}
                     checked={checkedPlaylists[playlist.id] || false}
-                    onCheckedChange={(checked) => handleCheckboxChange(playlist.id, checked as boolean)}
+                    onCheckedChange={(checked) =>
+                      handleCheckboxChange(playlist.id, checked as boolean)
+                    }
                   />
                   <Label htmlFor={playlist.id} className="flex-1 cursor-pointer">
                     {playlist.name}
                   </Label>
-                  <span className="text-xs text-muted-foreground">{playlist.videos.length} videos</span>
+                  <span className="text-xs text-muted-foreground">
+                    {playlist.videos.length} videos
+                  </span>
                 </div>
               ))}
             </div>
@@ -98,5 +113,5 @@ export default function SaveToPlaylistButton({ videoId }: { videoId: string }) {
         </div>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

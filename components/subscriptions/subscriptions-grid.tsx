@@ -1,27 +1,33 @@
-"use client"
+'use client';
 
-import Link from "next/link"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { getHomeVideos } from "@/mocks"
+import Link from 'next/link';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { getHomeVideos } from '@/mocks';
 
 export default function SubscriptionsGrid() {
-  const videos = getHomeVideos("All").slice(0, 12)
+  const videos = getHomeVideos('All').slice(0, 12);
 
   if (videos.length === 0) {
     return (
       <div className="text-center py-10">
         <p className="text-muted-foreground">No videos from your subscriptions.</p>
-        <p className="text-muted-foreground mt-2">Subscribe to channels to see their latest videos here.</p>
+        <p className="text-muted-foreground mt-2">
+          Subscribe to channels to see their latest videos here.
+        </p>
       </div>
-    )
+    );
   }
 
   return (
     <div>
       <div className="flex overflow-x-auto pb-4 mb-6 gap-4">
         {Array.from({ length: 10 }).map((_, i) => (
-          <Link key={i} href={`/channel/channel${i + 1}`} className="flex-shrink-0 flex flex-col items-center gap-1">
+          <Link
+            key={i}
+            href={`/channel/channel${i + 1}`}
+            className="flex-shrink-0 flex flex-col items-center gap-1"
+          >
             <Image
               src={`/placeholder.svg?height=60&width=60&text=${i + 1}`}
               alt={`Channel ${i + 1}`}
@@ -40,7 +46,7 @@ export default function SubscriptionsGrid() {
             <Link href={`/watch?v=${video.id}`} className="block">
               <div className="aspect-video relative rounded-xl overflow-hidden">
                 <Image
-                  src={video.thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                  src={video.thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                   alt={video.title}
                   fill
                   className="object-cover transition-transform group-hover:scale-105"
@@ -53,7 +59,7 @@ export default function SubscriptionsGrid() {
             <div className="mt-2 flex gap-2">
               <Link href={`/channel/${video.channel.id}`} className="flex-shrink-0">
                 <Image
-                  src={video.channel.avatar || "/placeholder.svg?height=36&width=36"}
+                  src={video.channel.avatar || '/placeholder.svg?height=36&width=36'}
                   alt={video.channel.name}
                   width={36}
                   height={36}
@@ -76,7 +82,7 @@ export default function SubscriptionsGrid() {
                   <span>
                     {video.uploadDate
                       ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                      : "Unknown date"}
+                      : 'Unknown date'}
                   </span>
                 </div>
               </div>
@@ -85,5 +91,5 @@ export default function SubscriptionsGrid() {
         ))}
       </div>
     </div>
-  )
+  );
 }

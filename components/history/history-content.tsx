@@ -1,14 +1,14 @@
-"use client"
+'use client';
 
-import Link from "next/link"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { Trash2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { getHomeVideos } from "@/mocks"
+import Link from 'next/link';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { getHomeVideos } from '@/mocks';
 
 export default function HistoryContent() {
-  const historyVideos = getHomeVideos("All").slice(0, 20)
+  const historyVideos = getHomeVideos('All').slice(0, 20);
 
   return (
     <div>
@@ -35,7 +35,7 @@ export default function HistoryContent() {
             >
               <div className="relative aspect-video md:w-[240px] rounded-xl overflow-hidden flex-shrink-0">
                 <Image
-                  src={video.thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                  src={video.thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                   alt={video.title}
                   fill
                   className="object-cover"
@@ -58,10 +58,12 @@ export default function HistoryContent() {
                   <span>
                     {video.uploadDate
                       ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                      : "Unknown date"}
+                      : 'Unknown date'}
                   </span>
                 </div>
-                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">{video.description}</p>
+                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                  {video.description}
+                </p>
               </div>
             </Link>
           ))}
@@ -77,7 +79,7 @@ export default function HistoryContent() {
             >
               <div className="relative aspect-video md:w-[240px] rounded-xl overflow-hidden flex-shrink-0">
                 <Image
-                  src={video.thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                  src={video.thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                   alt={video.title}
                   fill
                   className="object-cover"
@@ -100,10 +102,12 @@ export default function HistoryContent() {
                   <span>
                     {video.uploadDate
                       ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                      : "Unknown date"}
+                      : 'Unknown date'}
                   </span>
                 </div>
-                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">{video.description}</p>
+                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                  {video.description}
+                </p>
               </div>
             </Link>
           ))}
@@ -119,7 +123,7 @@ export default function HistoryContent() {
             >
               <div className="relative aspect-video md:w-[240px] rounded-xl overflow-hidden flex-shrink-0">
                 <Image
-                  src={video.thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                  src={video.thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                   alt={video.title}
                   fill
                   className="object-cover"
@@ -142,15 +146,17 @@ export default function HistoryContent() {
                   <span>
                     {video.uploadDate
                       ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                      : "Unknown date"}
+                      : 'Unknown date'}
                   </span>
                 </div>
-                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">{video.description}</p>
+                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                  {video.description}
+                </p>
               </div>
             </Link>
           ))}
         </div>
       </div>
     </div>
-  )
+  );
 }

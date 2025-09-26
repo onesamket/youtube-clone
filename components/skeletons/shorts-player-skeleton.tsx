@@ -16,5 +16,5 @@ export default function ShortsPlayerSkeleton() {
         ))}
       </div>
     </div>
-  )
+  );
 }

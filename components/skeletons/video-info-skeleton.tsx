@@ -24,5 +24,5 @@ export default function VideoInfoSkeleton() {
         <div className="h-4 w-3/4 bg-neutral-800 rounded"></div>
       </div>
     </div>
-  )
+  );
 }

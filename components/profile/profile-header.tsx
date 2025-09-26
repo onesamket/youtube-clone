@@ -1,30 +1,36 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { Pencil, Globe, LinkIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { getCurrentUser } from "@/mocks"
+import { useState } from 'react';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { Pencil, Globe, LinkIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { getCurrentUser } from '@/mocks';
 
 export default function ProfileHeader() {
-  const [activeTab, setActiveTab] = useState("videos")
-  const user = getCurrentUser()
+  const [activeTab, setActiveTab] = useState('videos');
+  const user = getCurrentUser();
 
-  const joinDate = user.joinDate ? formatDistanceToNow(new Date(user.joinDate), { addSuffix: true }) : "Unknown date"
+  const joinDate = user.joinDate
+    ? formatDistanceToNow(new Date(user.joinDate), { addSuffix: true })
+    : 'Unknown date';
 
   return (
     <div>
       {/* Channel banner */}
       <div className="relative h-[200px] md:h-[250px] lg:h-[300px] overflow-hidden">
         <Image
-          src={user.bannerUrl || "/placeholder.svg?height=300&width=1200"}
+          src={user.bannerUrl || '/placeholder.svg?height=300&width=1200'}
           alt={`${user.name} banner`}
           fill
           className="object-cover"
         />
-        <Button variant="outline" size="sm" className="absolute top-4 right-4 bg-background/80 backdrop-blur-sm">
+        <Button
+          variant="outline"
+          size="sm"
+          className="absolute top-4 right-4 bg-background/80 backdrop-blur-sm"
+        >
           <Pencil className="h-4 w-4 mr-2" /> Customize channel
         </Button>
       </div>
@@ -32,7 +38,7 @@ export default function ProfileHeader() {
       {/* User info */}
       <div className="flex flex-col md:flex-row items-start md:items-center gap-4 p-4">
         <Image
-          src={user.avatar || "/placeholder.svg?height=80&width=80"}
+          src={user.avatar || '/placeholder.svg?height=80&width=80'}
           alt={user.name}
           width={80}
           height={80}
@@ -48,7 +54,9 @@ export default function ProfileHeader() {
             <span className="mx-1">•</span>
             <span>Joined {joinDate}</span>
           </div>
-          {user.description && <p className="text-sm text-muted-foreground mt-1 line-clamp-1">{user.description}</p>}
+          {user.description && (
+            <p className="text-sm text-muted-foreground mt-1 line-clamp-1">{user.description}</p>
+          )}
 
           {user.links && (
             <div className="flex items-center gap-3 mt-2">
@@ -120,5 +128,5 @@ export default function ProfileHeader() {
         </Tabs>
       </div>
     </div>
-  )
+  );
 }

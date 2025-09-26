@@ -1,10 +1,10 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState, useEffect, useRef } from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   Home,
   PlaySquare,
@@ -29,74 +29,79 @@ import {
   Youtube,
   Repeat,
   Sparkles,
-} from "lucide-react"
-import { cn } from "@/lib/utils"
-import { getUserPlaylists } from "@/mocks"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { useIsMobile } from "@/hooks/use-mobile"
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { getUserPlaylists } from '@/mocks';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface SidebarProps {
-  isOpen: boolean
-  onClose: () => void
+  isOpen: boolean;
+  onClose: () => void;
 }
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
-  const pathname = usePathname()
-  const isMobile = useIsMobile()
-  const [isCollapsed, setIsCollapsed] = useState(false)
-  const sidebarRef = useRef<HTMLDivElement>(null)
-  const playlists = getUserPlaylists()
+  const pathname = usePathname();
+  const isMobile = useIsMobile();
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const sidebarRef = useRef<HTMLDivElement>(null);
+  const playlists = getUserPlaylists();
 
   // Check if the window width is below a certain threshold to collapse the sidebar
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 1280) {
-        setIsCollapsed(true)
+        setIsCollapsed(true);
       } else {
-        setIsCollapsed(false)
+        setIsCollapsed(false);
       }
-    }
+    };
 
-    handleResize()
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Close sidebar when clicking outside on mobile
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (isMobile && isOpen && sidebarRef.current && !sidebarRef.current.contains(event.target as Node)) {
-        onClose()
+      if (
+        isMobile &&
+        isOpen &&
+        sidebarRef.current &&
+        !sidebarRef.current.contains(event.target as Node)
+      ) {
+        onClose();
       }
-    }
+    };
 
-    document.addEventListener("mousedown", handleClickOutside)
+    document.addEventListener('mousedown', handleClickOutside);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside)
-    }
-  }, [isMobile, isOpen, onClose])
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isMobile, isOpen, onClose]);
 
   // Close sidebar on mobile when clicking a link
   const handleLinkClick = () => {
     if (isMobile) {
-      onClose()
+      onClose();
     }
-  }
+  };
 
   // If on mobile, render a drawer
   if (isMobile) {
     return (
       <div
         className={cn(
-          "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm transition-all duration-200",
-          isOpen ? "opacity-100" : "opacity-0 pointer-events-none",
+          'fixed inset-0 z-50 bg-background/80 backdrop-blur-sm transition-all duration-200',
+          isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none',
         )}
       >
         <div
           ref={sidebarRef}
           className={cn(
-            "fixed inset-y-0 left-0 z-50 w-64 bg-background border-r shadow-lg transition-transform duration-300 ease-in-out",
-            isOpen ? "translate-x-0" : "-translate-x-full",
+            'fixed inset-y-0 left-0 z-50 w-64 bg-background border-r shadow-lg transition-transform duration-300 ease-in-out',
+            isOpen ? 'translate-x-0' : '-translate-x-full',
           )}
         >
           <ScrollArea className="h-full py-2">
@@ -104,7 +109,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           </ScrollArea>
         </div>
       </div>
-    )
+    );
   }
 
   // On desktop, render a sidebar
@@ -112,26 +117,26 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     <div
       ref={sidebarRef}
       className={cn(
-        "fixed inset-y-0 left-0 z-30 bg-background border-r transition-all duration-300 ease-in-out pt-16",
-        isCollapsed ? "w-[72px]" : "w-[240px]",
-        !isOpen && "-translate-x-full",
+        'fixed inset-y-0 left-0 z-30 bg-background border-r transition-all duration-300 ease-in-out pt-16',
+        isCollapsed ? 'w-[72px]' : 'w-[240px]',
+        !isOpen && '-translate-x-full',
       )}
     >
       <ScrollArea className="h-full py-2">
         <SidebarContent collapsed={isCollapsed} onLinkClick={handleLinkClick} />
       </ScrollArea>
     </div>
-  )
+  );
 }
 
 interface SidebarContentProps {
-  collapsed: boolean
-  onLinkClick: () => void
+  collapsed: boolean;
+  onLinkClick: () => void;
 }
 
 function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
-  const pathname = usePathname()
-  const playlists = getUserPlaylists()
+  const pathname = usePathname();
+  const playlists = getUserPlaylists();
 
   return (
     <div className="space-y-2 px-2">
@@ -140,7 +145,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
           href="/"
           icon={Home}
           label="Home"
-          isActive={pathname === "/"}
+          isActive={pathname === '/'}
           collapsed={collapsed}
           onClick={onLinkClick}
         />
@@ -148,7 +153,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
           href="/shorts"
           icon={Sparkles}
           label="Shorts"
-          isActive={pathname === "/shorts"}
+          isActive={pathname === '/shorts'}
           collapsed={collapsed}
           onClick={onLinkClick}
         />
@@ -156,7 +161,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
           href="/subscriptions"
           icon={Youtube}
           label="Subscriptions"
-          isActive={pathname === "/subscriptions"}
+          isActive={pathname === '/subscriptions'}
           collapsed={collapsed}
           onClick={onLinkClick}
         />
@@ -169,7 +174,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
           href="/library"
           icon={ListVideo}
           label="Library"
-          isActive={pathname === "/library"}
+          isActive={pathname === '/library'}
           collapsed={collapsed}
           onClick={onLinkClick}
         />
@@ -177,7 +182,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
           href="/history"
           icon={History}
           label="History"
-          isActive={pathname === "/history"}
+          isActive={pathname === '/history'}
           collapsed={collapsed}
           onClick={onLinkClick}
         />
@@ -185,7 +190,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
           href="/your-videos"
           icon={PlaySquare}
           label="Your videos"
-          isActive={pathname === "/your-videos"}
+          isActive={pathname === '/your-videos'}
           collapsed={collapsed}
           onClick={onLinkClick}
         />
@@ -193,7 +198,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
           href="/watch-later"
           icon={Clock}
           label="Watch later"
-          isActive={pathname === "/watch-later"}
+          isActive={pathname === '/watch-later'}
           collapsed={collapsed}
           onClick={onLinkClick}
         />
@@ -201,7 +206,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
           href="/liked-videos"
           icon={ThumbsUp}
           label="Liked videos"
-          isActive={pathname === "/liked-videos"}
+          isActive={pathname === '/liked-videos'}
           collapsed={collapsed}
           onClick={onLinkClick}
         />
@@ -210,7 +215,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
             href="/playlist-videos"
             icon={Repeat}
             label="Watch again"
-            isActive={pathname === "/playlist-videos"}
+            isActive={pathname === '/playlist-videos'}
             collapsed={collapsed}
             onClick={onLinkClick}
           />
@@ -238,7 +243,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/playlists"
               icon={ListVideo}
               label="See all playlists"
-              isActive={pathname === "/playlists"}
+              isActive={pathname === '/playlists'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -252,7 +257,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/trending"
               icon={Flame}
               label="Trending"
-              isActive={pathname === "/trending"}
+              isActive={pathname === '/trending'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -260,7 +265,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/shopping"
               icon={ShoppingBag}
               label="Shopping"
-              isActive={pathname === "/shopping"}
+              isActive={pathname === '/shopping'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -268,7 +273,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/music"
               icon={Music2}
               label="Music"
-              isActive={pathname === "/music"}
+              isActive={pathname === '/music'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -276,7 +281,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/movies"
               icon={Film}
               label="Movies & TV"
-              isActive={pathname === "/movies"}
+              isActive={pathname === '/movies'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -284,7 +289,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/live"
               icon={Radio}
               label="Live"
-              isActive={pathname === "/live"}
+              isActive={pathname === '/live'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -292,7 +297,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/gaming"
               icon={Gamepad2}
               label="Gaming"
-              isActive={pathname === "/gaming"}
+              isActive={pathname === '/gaming'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -300,7 +305,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/news"
               icon={Newspaper}
               label="News"
-              isActive={pathname === "/news"}
+              isActive={pathname === '/news'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -308,7 +313,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/sports"
               icon={Trophy}
               label="Sports"
-              isActive={pathname === "/sports"}
+              isActive={pathname === '/sports'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -316,7 +321,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/learning"
               icon={Lightbulb}
               label="Learning"
-              isActive={pathname === "/learning"}
+              isActive={pathname === '/learning'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -324,7 +329,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/fashion"
               icon={Shirt}
               label="Fashion & Beauty"
-              isActive={pathname === "/fashion"}
+              isActive={pathname === '/fashion'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -337,7 +342,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/settings"
               icon={Settings}
               label="Settings"
-              isActive={pathname === "/settings"}
+              isActive={pathname === '/settings'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -345,7 +350,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/report"
               icon={Flag}
               label="Report history"
-              isActive={pathname === "/report"}
+              isActive={pathname === '/report'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -353,7 +358,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/help"
               icon={HelpCircle}
               label="Help"
-              isActive={pathname === "/help"}
+              isActive={pathname === '/help'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -361,7 +366,7 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
               href="/feedback"
               icon={MessageSquare}
               label="Send feedback"
-              isActive={pathname === "/feedback"}
+              isActive={pathname === '/feedback'}
               collapsed={collapsed}
               onClick={onLinkClick}
             />
@@ -408,16 +413,16 @@ function SidebarContent({ collapsed, onLinkClick }: SidebarContentProps) {
         </>
       )}
     </div>
-  )
+  );
 }
 
 interface SidebarItemProps {
-  href: string
-  icon: React.ElementType
-  label: string
-  isActive: boolean
-  collapsed: boolean
-  onClick: () => void
+  href: string;
+  icon: React.ElementType;
+  label: string;
+  isActive: boolean;
+  collapsed: boolean;
+  onClick: () => void;
 }
 
 function SidebarItem({ href, icon: Icon, label, isActive, collapsed, onClick }: SidebarItemProps) {
@@ -425,14 +430,14 @@ function SidebarItem({ href, icon: Icon, label, isActive, collapsed, onClick }: 
     <Link
       href={href}
       className={cn(
-        "flex items-center py-2 px-3 rounded-lg text-sm transition-colors",
-        isActive ? "bg-secondary font-medium" : "hover:bg-secondary/50",
-        collapsed && "justify-center px-2",
+        'flex items-center py-2 px-3 rounded-lg text-sm transition-colors',
+        isActive ? 'bg-secondary font-medium' : 'hover:bg-secondary/50',
+        collapsed && 'justify-center px-2',
       )}
       onClick={onClick}
     >
-      <Icon className={cn("h-5 w-5", isActive ? "text-foreground" : "text-muted-foreground")} />
+      <Icon className={cn('h-5 w-5', isActive ? 'text-foreground' : 'text-muted-foreground')} />
       {!collapsed && <span className="ml-3 truncate">{label}</span>}
     </Link>
-  )
+  );
 }

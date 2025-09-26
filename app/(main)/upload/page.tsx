@@ -1,12 +1,12 @@
-import { Suspense } from "react"
-import type { Metadata } from "next"
-import UploadForm from "@/components/upload/upload-form"
-import UploadSkeleton from "@/components/skeletons/upload-skeleton"
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import UploadForm from '@/components/upload/upload-form';
+import UploadSkeleton from '@/components/skeletons/upload-skeleton';
 
 export const metadata: Metadata = {
-  title: "YouTube Clone - Upload Video",
-  description: "Upload a new video to YouTube clone",
-}
+  title: 'YouTube Clone - Upload Video',
+  description: 'Upload a new video to YouTube clone',
+};
 
 export default function UploadPage() {
   return (
@@ -17,5 +17,5 @@ export default function UploadPage() {
         <UploadForm />
       </Suspense>
     </div>
-  )
+  );
 }

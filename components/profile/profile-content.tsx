@@ -1,17 +1,17 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { getUserPlaylists } from "@/mocks"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { Button } from "@/components/ui/button"
-import { PlusCircle } from "lucide-react"
+import { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { getUserPlaylists } from '@/mocks';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { Button } from '@/components/ui/button';
+import { PlusCircle } from 'lucide-react';
 
 export default function ProfileContent() {
-  const [activeTab, setActiveTab] = useState("videos")
-  const playlists = getUserPlaylists()
+  const [activeTab, setActiveTab] = useState('videos');
+  const playlists = getUserPlaylists();
 
   return (
     <Tabs defaultValue="videos" onValueChange={setActiveTab}>
@@ -82,7 +82,9 @@ export default function ProfileContent() {
                 <div className="relative aspect-video rounded-lg overflow-hidden bg-secondary/30">
                   {playlist.videos.length > 0 ? (
                     <Image
-                      src={playlist.videos[0].thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                      src={
+                        playlist.videos[0].thumbnailUrl || '/placeholder.svg?height=180&width=320'
+                      }
                       alt={playlist.name}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -142,9 +144,12 @@ export default function ProfileContent() {
           <div>
             <h3 className="font-medium mb-2">Stats</h3>
             <div className="space-y-2 text-sm">
-              <p>Joined: {formatDistanceToNow(new Date(getCurrentUser().joinDate), { addSuffix: true })}</p>
+              <p>
+                Joined:{' '}
+                {formatDistanceToNow(new Date(getCurrentUser().joinDate), { addSuffix: true })}
+              </p>
               <p>{getCurrentUser().subscribers} subscribers</p>
-              <p>Location: {getCurrentUser().location || "Not specified"}</p>
+              <p>Location: {getCurrentUser().location || 'Not specified'}</p>
             </div>
 
             <h3 className="font-medium mt-6 mb-2">Links</h3>
@@ -169,27 +174,27 @@ export default function ProfileContent() {
         </div>
       </TabsContent>
     </Tabs>
-  )
+  );
 }
 
 function getCurrentUser() {
   return {
-    id: "user123",
-    name: "John Doe",
-    handle: "johndoe",
-    email: "john.doe@example.com",
-    avatar: "/placeholder.svg?height=150&width=150",
-    bannerUrl: "/placeholder.svg?height=300&width=1200",
-    joinDate: "2018-05-12T00:00:00.000Z",
-    subscribers: "1.2K",
-    location: "New York, USA",
+    id: 'user123',
+    name: 'John Doe',
+    handle: 'johndoe',
+    email: 'john.doe@example.com',
+    avatar: '/placeholder.svg?height=150&width=150',
+    bannerUrl: '/placeholder.svg?height=300&width=1200',
+    joinDate: '2018-05-12T00:00:00.000Z',
+    subscribers: '1.2K',
+    location: 'New York, USA',
     description:
-      "Tech enthusiast and content creator. I make videos about web development, programming, and tech reviews.",
+      'Tech enthusiast and content creator. I make videos about web development, programming, and tech reviews.',
     links: {
-      website: "https://johndoe.dev",
-      twitter: "https://twitter.com/johndoe",
-      instagram: "https://instagram.com/johndoe",
-      github: "https://github.com/johndoe",
+      website: 'https://johndoe.dev',
+      twitter: 'https://twitter.com/johndoe',
+      instagram: 'https://instagram.com/johndoe',
+      github: 'https://github.com/johndoe',
     },
-  }
+  };
 }

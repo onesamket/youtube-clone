@@ -22,5 +22,5 @@ export default function NotificationsListSkeleton() {
         ))}
       </div>
     </div>
-  )
+  );
 }

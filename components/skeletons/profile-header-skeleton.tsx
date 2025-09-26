@@ -27,5 +27,5 @@ export default function ProfileHeaderSkeleton() {
         </div>
       </div>
     </div>
-  )
+  );
 }

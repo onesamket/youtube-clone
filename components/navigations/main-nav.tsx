@@ -1,36 +1,41 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState, useEffect, useRef } from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { Menu, Search, X, Mic, ArrowLeft, Youtube, Plus } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { getSearchSuggestions } from "@/mocks"
-import { useIsMobile } from "@/hooks/use-mobile"
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
+import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Menu, Search, X, Mic, ArrowLeft, Youtube, Plus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { getSearchSuggestions } from '@/mocks';
+import { useIsMobile } from '@/hooks/use-mobile';
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from '@/components/ui/dropdown-menu';
 
 export function MainNav({ onMenuClick }: { onMenuClick: () => void }) {
-  const pathname = usePathname()
-  const isMobile = useIsMobile()
-  const [searchQuery, setSearchQuery] = useState("")
-  const [showMobileSearch, setShowMobileSearch] = useState(false)
-  const [showSuggestions, setShowSuggestions] = useState(false)
-  const [suggestions, setSuggestions] = useState<string[]>([])
-  const searchInputRef = useRef<HTMLInputElement>(null)
-  const suggestionsRef = useRef<HTMLDivElement>(null)
+  const pathname = usePathname();
+  const isMobile = useIsMobile();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const suggestionsRef = useRef<HTMLDivElement>(null);
 
-  const isSearchPage = pathname === "/search"
+  const isSearchPage = pathname === '/search';
 
   useEffect(() => {
     if (searchQuery.trim().length > 0) {
-      const results = getSearchSuggestions(searchQuery)
-      setSuggestions(results)
+      const results = getSearchSuggestions(searchQuery);
+      setSuggestions(results);
     } else {
-      setSuggestions([])
+      setSuggestions([]);
     }
-  }, [searchQuery])
+  }, [searchQuery]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -40,47 +45,52 @@ export function MainNav({ onMenuClick }: { onMenuClick: () => void }) {
         searchInputRef.current &&
         !searchInputRef.current.contains(event.target as Node)
       ) {
-        setShowSuggestions(false)
+        setShowSuggestions(false);
       }
-    }
+    };
 
-    document.addEventListener("mousedown", handleClickOutside)
+    document.addEventListener('mousedown', handleClickOutside);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside)
-    }
-  }, [])
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
     if (searchQuery.trim()) {
-      window.location.href = `/search?q=${encodeURIComponent(searchQuery.trim())}`
-      setShowSuggestions(false)
-      setShowMobileSearch(false)
+      window.location.href = `/search?q=${encodeURIComponent(searchQuery.trim())}`;
+      setShowSuggestions(false);
+      setShowMobileSearch(false);
     }
-  }
+  };
 
   const handleSuggestionClick = (suggestion: string) => {
-    setSearchQuery(suggestion)
-    window.location.href = `/search?q=${encodeURIComponent(suggestion)}`
-    setShowSuggestions(false)
-    setShowMobileSearch(false)
-  }
+    setSearchQuery(suggestion);
+    window.location.href = `/search?q=${encodeURIComponent(suggestion)}`;
+    setShowSuggestions(false);
+    setShowMobileSearch(false);
+  };
 
   const toggleMobileSearch = () => {
-    setShowMobileSearch(!showMobileSearch)
+    setShowMobileSearch(!showMobileSearch);
     if (!showMobileSearch) {
       setTimeout(() => {
-        searchInputRef.current?.focus()
-      }, 100)
+        searchInputRef.current?.focus();
+      }, 100);
     }
-  }
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background">
       <div className="flex h-16 items-center px-4">
         {isMobile && showMobileSearch ? (
           <div className="flex w-full items-center gap-2">
-            <Button variant="ghost" size="icon" onClick={toggleMobileSearch} className="flex-shrink-0">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleMobileSearch}
+              className="flex-shrink-0"
+            >
               <ArrowLeft className="h-5 w-5" />
               <span className="sr-only">Back</span>
             </Button>
@@ -101,13 +111,18 @@ export function MainNav({ onMenuClick }: { onMenuClick: () => void }) {
                     variant="ghost"
                     size="icon"
                     className="absolute right-10 top-0 h-10 w-10"
-                    onClick={() => setSearchQuery("")}
+                    onClick={() => setSearchQuery('')}
                   >
                     <X className="h-4 w-4" />
                     <span className="sr-only">Clear search</span>
                   </Button>
                 )}
-                <Button type="submit" variant="ghost" size="icon" className="absolute right-0 top-0 h-10 w-10">
+                <Button
+                  type="submit"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-0 top-0 h-10 w-10"
+                >
                   <Search className="h-4 w-4" />
                   <span className="sr-only">Search</span>
                 </Button>
@@ -151,7 +166,10 @@ export function MainNav({ onMenuClick }: { onMenuClick: () => void }) {
 
             {/* Center Section (Search Bar) */}
             <div className="flex-1 flex justify-center">
-              <form onSubmit={handleSearchSubmit} className="w-full max-w-lg relative flex items-center">
+              <form
+                onSubmit={handleSearchSubmit}
+                className="w-full max-w-lg relative flex items-center"
+              >
                 <input
                   ref={searchInputRef}
                   type="search"
@@ -191,19 +209,30 @@ export function MainNav({ onMenuClick }: { onMenuClick: () => void }) {
 
             {/* Right Section */}
             <div className="flex items-center gap-2">
-
               <UserNav />
             </div>
           </div>
         )}
       </div>
     </header>
-  )
+  );
 }
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Bell, Upload, User, Settings, HelpCircle, LogOut, Globe, Moon, DollarSign, Shield, Keyboard } from "lucide-react"
-import { ThemeToggle } from "@/components/themes/theme-toggle"
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import {
+  Bell,
+  Upload,
+  User,
+  Settings,
+  HelpCircle,
+  LogOut,
+  Globe,
+  Moon,
+  DollarSign,
+  Shield,
+  Keyboard,
+} from 'lucide-react';
+import { ThemeToggle } from '@/components/themes/theme-toggle';
 
 function UserNav() {
   return (
@@ -229,7 +258,7 @@ function UserNav() {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" className="p-0">
             <Avatar className="h-8 w-8">
-              <AvatarImage src={"https://github.com/onesamket.png"} alt="User" />
+              <AvatarImage src={'https://github.com/onesamket.png'} alt="User" />
               <AvatarFallback>
                 <User className="h-4 w-4" />
               </AvatarFallback>
@@ -240,7 +269,7 @@ function UserNav() {
           {/* User Info Section */}
           <div className="px-4 py-2 flex items-center gap-2">
             <Avatar className="h-8 w-8">
-              <AvatarImage src={"https://github.com/onesamket.png"} alt="User" />
+              <AvatarImage src={'https://github.com/onesamket.png'} alt="User" />
               <AvatarFallback>
                 <User className="h-4 w-4" />
               </AvatarFallback>
@@ -348,5 +377,5 @@ function UserNav() {
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
-  )
+  );
 }

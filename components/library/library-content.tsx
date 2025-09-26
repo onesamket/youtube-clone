@@ -1,18 +1,18 @@
-"use client"
+'use client';
 
-import { Button } from "@/components/ui/button"
-import { getHomeVideos, getUserPlaylists } from "@/mocks"
-import { formatDistanceToNow } from "date-fns"
-import { Clock, History, PlaySquare } from "lucide-react"
-import Image from "next/image"
-import Link from "next/link"
-import { LikedVideosSection } from "./liked-videos-section"
-import { PlayListSection } from "./playlist-section"
-import { Playlist } from "@/types/playlist"
+import { Button } from '@/components/ui/button';
+import { getHomeVideos, getUserPlaylists } from '@/mocks';
+import { formatDistanceToNow } from 'date-fns';
+import { Clock, History, PlaySquare } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { LikedVideosSection } from './liked-videos-section';
+import { PlayListSection } from './playlist-section';
+import { Playlist } from '@/types/playlist';
 
 export default function LibraryContent() {
-  const playlists = getUserPlaylists()
-  const recentVideos = getHomeVideos("All").slice(0, 8)
+  const playlists = getUserPlaylists();
+  const recentVideos = getHomeVideos('All').slice(0, 8);
 
   return (
     <div className="space-y-8">
@@ -34,7 +34,7 @@ export default function LibraryContent() {
               <Link href={`/watch?v=${video.id}`} className="block">
                 <div className="aspect-video relative rounded-xl overflow-hidden">
                   <Image
-                    src={video.thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                    src={video.thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                     alt={video.title}
                     fill
                     className="object-cover transition-transform group-hover:scale-105"
@@ -59,7 +59,7 @@ export default function LibraryContent() {
                 <span>
                   {video.uploadDate
                     ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                    : "Unknown date"}
+                    : 'Unknown date'}
                 </span>
               </div>
             </div>
@@ -85,7 +85,7 @@ export default function LibraryContent() {
               <Link href={`/watch?v=${video.id}`} className="block">
                 <div className="aspect-video relative rounded-xl overflow-hidden">
                   <Image
-                    src={video.thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                    src={video.thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                     alt={video.title}
                     fill
                     className="object-cover transition-transform group-hover:scale-105"
@@ -110,7 +110,7 @@ export default function LibraryContent() {
                 <span>
                   {video.uploadDate
                     ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                    : "Unknown date"}
+                    : 'Unknown date'}
                 </span>
               </div>
             </div>
@@ -120,7 +120,6 @@ export default function LibraryContent() {
 
       {/* Playlists section */}
       <PlayListSection playlists={playlists as Playlist} />
-
 
       <div>
         <div className="flex items-center justify-between mb-4">
@@ -143,5 +142,5 @@ export default function LibraryContent() {
       {/* liked video sections */}
       <LikedVideosSection likedVideos={recentVideos} />
     </div>
-  )
+  );
 }

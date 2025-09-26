@@ -27,5 +27,5 @@ export default function ChannelHeaderSkeleton() {
         </div>
       </div>
     </div>
-  )
+  );
 }

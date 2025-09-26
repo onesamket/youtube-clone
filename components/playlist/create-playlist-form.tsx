@@ -1,36 +1,36 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
-import Image from "next/image"
-import { Globe, Lock, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { useToast } from "@/components/ui/use-toast"
-import { createPlaylist, getVideoById } from "@/mocks"
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Image from 'next/image';
+import { Globe, Lock, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { useToast } from '@/components/ui/use-toast';
+import { createPlaylist, getVideoById } from '@/mocks';
 
 export default function CreatePlaylistForm({ initialVideoId }: { initialVideoId?: string }) {
-  const router = useRouter()
-  const { toast } = useToast()
-  const [name, setName] = useState("")
-  const [description, setDescription] = useState("")
-  const [isPublic, setIsPublic] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const router = useRouter();
+  const { toast } = useToast();
+  const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+  const [isPublic, setIsPublic] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const initialVideo = initialVideoId ? getVideoById(initialVideoId) : null
+  const initialVideo = initialVideoId ? getVideoById(initialVideoId) : null;
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
 
     try {
       if (!name.trim()) {
-        throw new Error("Please enter a playlist name")
+        throw new Error('Please enter a playlist name');
       }
 
       const playlist = createPlaylist({
@@ -38,23 +38,23 @@ export default function CreatePlaylistForm({ initialVideoId }: { initialVideoId?
         description,
         isPublic,
         initialVideoId,
-      })
+      });
 
       toast({
-        title: "Playlist created",
+        title: 'Playlist created',
         description: `"${playlist.name}" has been created successfully`,
-      })
+      });
 
-      router.push(`/playlists/${playlist.id}`)
+      router.push(`/playlists/${playlist.id}`);
     } catch (error) {
       toast({
-        title: "Error",
-        description: error instanceof Error ? error.message : "Failed to create playlist",
-        variant: "destructive",
-      })
-      setIsSubmitting(false)
+        title: 'Error',
+        description: error instanceof Error ? error.message : 'Failed to create playlist',
+        variant: 'destructive',
+      });
+      setIsSubmitting(false);
     }
-  }
+  };
 
   return (
     <div className="bg-card border rounded-lg shadow-sm p-6">
@@ -85,7 +85,10 @@ export default function CreatePlaylistForm({ initialVideoId }: { initialVideoId?
 
         <div className="grid gap-4">
           <Label>Privacy</Label>
-          <RadioGroup value={isPublic ? "public" : "private"} onValueChange={(v) => setIsPublic(v === "public")}>
+          <RadioGroup
+            value={isPublic ? 'public' : 'private'}
+            onValueChange={(v) => setIsPublic(v === 'public')}
+          >
             <div className="flex items-start space-x-3 space-y-0 rounded-md border p-4">
               <RadioGroupItem value="private" id="private" />
               <div className="flex flex-col gap-1">
@@ -114,7 +117,7 @@ export default function CreatePlaylistForm({ initialVideoId }: { initialVideoId?
             <div className="flex gap-3">
               <div className="relative aspect-video w-40 flex-shrink-0">
                 <Image
-                  src={initialVideo.thumbnailUrl || "/placeholder.svg?height=90&width=160"}
+                  src={initialVideo.thumbnailUrl || '/placeholder.svg?height=90&width=160'}
                   alt={initialVideo.title}
                   fill
                   className="object-cover rounded-lg"
@@ -132,7 +135,7 @@ export default function CreatePlaylistForm({ initialVideoId }: { initialVideoId?
                 variant="ghost"
                 size="icon"
                 className="ml-auto"
-                onClick={() => router.push("/playlists/new")}
+                onClick={() => router.push('/playlists/new')}
               >
                 <X className="h-4 w-4" />
                 <span className="sr-only">Remove video</span>
@@ -146,10 +149,10 @@ export default function CreatePlaylistForm({ initialVideoId }: { initialVideoId?
             Cancel
           </Button>
           <Button type="submit" disabled={isSubmitting || !name.trim()}>
-            {isSubmitting ? "Creating..." : "Create"}
+            {isSubmitting ? 'Creating...' : 'Create'}
           </Button>
         </div>
       </form>
     </div>
-  )
+  );
 }

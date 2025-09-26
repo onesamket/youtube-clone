@@ -1,37 +1,42 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { Bell, BellOff, Globe, LinkIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { getChannelById } from "@/mocks"
+import { useState } from 'react';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { Bell, BellOff, Globe, LinkIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { getChannelById } from '@/mocks';
 
 export default function ChannelHeader({ channelId }: { channelId: string }) {
-  const [activeTab, setActiveTab] = useState("videos")
-  const [isSubscribed, setIsSubscribed] = useState(false)
-  const channel = getChannelById(channelId)
+  const [activeTab, setActiveTab] = useState('videos');
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const channel = getChannelById(channelId);
 
   if (!channel) {
     return (
       <div className="p-4">
         <h1 className="text-2xl font-bold">Channel not found</h1>
       </div>
-    )
+    );
   }
 
   const joinDate = channel.joinDate
     ? formatDistanceToNow(new Date(channel.joinDate), { addSuffix: true })
-    : "Unknown date"
+    : 'Unknown date';
 
   return (
     <div>
       {/* Channel banner */}
       <div className="relative h-[200px] md:h-[250px] lg:h-[300px] overflow-hidden">
         <Image
-          src={channel.bannerUrl || "/placeholder.svg?height=300&width=1200"}
+          src={channel.bannerUrl || '/placeholder.svg?height=300&width=1200'}
           alt={`${channel.name} banner`}
           fill
           className="object-cover"
@@ -41,7 +46,7 @@ export default function ChannelHeader({ channelId }: { channelId: string }) {
       {/* Channel info */}
       <div className="flex flex-col md:flex-row items-start md:items-center gap-4 p-4">
         <Image
-          src={channel.avatar || "/placeholder.svg?height=80&width=80"}
+          src={channel.avatar || '/placeholder.svg?height=80&width=80'}
           alt={channel.name}
           width={80}
           height={80}
@@ -98,8 +103,11 @@ export default function ChannelHeader({ channelId }: { channelId: string }) {
         </div>
 
         <div className="flex items-center gap-2 mt-2 md:mt-0">
-          <Button variant={isSubscribed ? "default" : "outline"} onClick={() => setIsSubscribed(!isSubscribed)}>
-            {isSubscribed ? "Subscribed" : "Subscribe"}
+          <Button
+            variant={isSubscribed ? 'default' : 'outline'}
+            onClick={() => setIsSubscribed(!isSubscribed)}
+          >
+            {isSubscribed ? 'Subscribed' : 'Subscribe'}
           </Button>
           {isSubscribed && (
             <DropdownMenu>
@@ -150,5 +158,5 @@ export default function ChannelHeader({ channelId }: { channelId: string }) {
         </Tabs>
       </div>
     </div>
-  )
+  );
 }

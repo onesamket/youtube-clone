@@ -1,19 +1,19 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { formatDistanceToNow } from "date-fns"
-import { getVideosByChannelId, getChannelById } from "@/mocks"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { formatDistanceToNow } from 'date-fns';
+import { getVideosByChannelId, getChannelById } from '@/mocks';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
 
 export default function ChannelContent({ channelId }: { channelId: string }) {
-  const [activeTab, setActiveTab] = useState("videos")
-  const videos = getVideosByChannelId(channelId)
-  const channel = getChannelById(channelId)
+  const [activeTab, setActiveTab] = useState('videos');
+  const videos = getVideosByChannelId(channelId);
+  const channel = getChannelById(channelId);
 
   if (!channel) {
-    return <div>Channel not found</div>
+    return <div>Channel not found</div>;
   }
 
   return (
@@ -31,7 +31,7 @@ export default function ChannelContent({ channelId }: { channelId: string }) {
                 <Link href={`/watch?v=${video.id}`} className="block">
                   <div className="aspect-video relative rounded-xl overflow-hidden">
                     <Image
-                      src={video.thumbnailUrl || "/placeholder.svg?height=180&width=320"}
+                      src={video.thumbnailUrl || '/placeholder.svg?height=180&width=320'}
                       alt={video.title}
                       fill
                       className="object-cover transition-transform group-hover:scale-105"
@@ -56,7 +56,7 @@ export default function ChannelContent({ channelId }: { channelId: string }) {
                   <span>
                     {video.uploadDate
                       ? formatDistanceToNow(new Date(video.uploadDate), { addSuffix: true })
-                      : "Unknown date"}
+                      : 'Unknown date'}
                   </span>
                 </div>
               </div>
@@ -89,7 +89,9 @@ export default function ChannelContent({ channelId }: { channelId: string }) {
       <TabsContent value="community" className="mt-6">
         <h2 className="text-xl font-semibold mb-4">Community</h2>
         <div className="text-center py-10">
-          <p className="text-muted-foreground">This channel hasn't posted any community updates yet.</p>
+          <p className="text-muted-foreground">
+            This channel hasn't posted any community updates yet.
+          </p>
         </div>
       </TabsContent>
 
@@ -118,7 +120,7 @@ export default function ChannelContent({ channelId }: { channelId: string }) {
               <p>Joined: {formatDistanceToNow(new Date(channel.joinDate), { addSuffix: true })}</p>
               <p>{channel.totalViews} views</p>
               <p>{channel.subscribers} subscribers</p>
-              <p>Location: {channel.location || "Not specified"}</p>
+              <p>Location: {channel.location || 'Not specified'}</p>
             </div>
 
             <h3 className="font-medium mt-6 mb-2">Links</h3>
@@ -143,5 +145,5 @@ export default function ChannelContent({ channelId }: { channelId: string }) {
         </div>
       </TabsContent>
     </Tabs>
-  )
+  );
 }

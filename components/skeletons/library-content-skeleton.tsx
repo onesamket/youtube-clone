@@ -86,5 +86,5 @@ export default function LibraryContentSkeleton() {
         </div>
       </div>
     </div>
-  )
+  );
 }
